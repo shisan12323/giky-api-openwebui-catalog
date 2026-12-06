@@ -1,0 +1,15 @@
+name: Verify the Giky Open WebUI workspace tool
+on: [push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Load the tool inside the Open WebUI runtime with networking disabled
+        run: |
+          docker run --rm --network none +            --env OFFLINE_MODE=true --env ENABLE_OPENAI_API=false --env ENABLE_OLLAMA_API=false +            --env ENABLE_TOOL_REQUIREMENTS_AUTO_INSTALL=false +            --volume "$GITHUB_WORKSPACE:/bundle:ro" --entrypoint python +            ghcr.io/open-webui/open-webui:v0.13.5-slim /bundle/verify.py
