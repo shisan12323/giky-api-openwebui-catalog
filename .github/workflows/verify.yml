@@ -18,6 +18,7 @@ jobs:
             --env ENABLE_OLLAMA_API=false
             --env ENABLE_TOOL_REQUIREMENTS_AUTO_INSTALL=false
             --volume "$GITHUB_WORKSPACE:/bundle:ro"
+            --env PYTHONPATH=/app/backend
             --entrypoint python
           )
           docker run --rm --network none "${settings[@]}" ghcr.io/open-webui/open-webui:v0.13.5-slim /bundle/verify.py
