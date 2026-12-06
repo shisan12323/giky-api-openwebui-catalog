@@ -12,4 +12,12 @@ jobs:
           persist-credentials: false
       - name: Load the tool inside the Open WebUI runtime with networking disabled
         run: |
-          docker run --rm --network none +            --env OFFLINE_MODE=true --env ENABLE_OPENAI_API=false --env ENABLE_OLLAMA_API=false +            --env ENABLE_TOOL_REQUIREMENTS_AUTO_INSTALL=false +            --volume "$GITHUB_WORKSPACE:/bundle:ro" --entrypoint python +            ghcr.io/open-webui/open-webui:v0.13.5-slim /bundle/verify.py
+          settings=(
+            --env OFFLINE_MODE=true
+            --env ENABLE_OPENAI_API=false
+            --env ENABLE_OLLAMA_API=false
+            --env ENABLE_TOOL_REQUIREMENTS_AUTO_INSTALL=false
+            --volume "$GITHUB_WORKSPACE:/bundle:ro"
+            --entrypoint python
+          )
+          docker run --rm --network none "${settings[@]}" ghcr.io/open-webui/open-webui:v0.13.5-slim /bundle/verify.py
